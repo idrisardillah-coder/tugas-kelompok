@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style-transaksi.css">
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+
+        <div class="container">
+
+            <a href="index2.html#home" class="judul">QOJI.PHONE</a>
+
+          
+            
+            <div class="menu">
+
+                <ul>
+                    <li>
+                        <a href="index2.html#home">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="index2.html#product">Product</a>
+                    </li>
+
+                    <li>
+                        <a href="index2.html#about">About</a>
+                    </li>
+
+                    <li>
+                        <a href="index2.html#profile">Profile</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" id="authLink">Login|Register</a>
+                        <a href="javascript:void(0)" id="logoutBtn" class="logout-btn" onclick="handleLogout()">[Logout]</a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+
+    </nav>
+
+    <div class="cart-container" onclick="toggleCart()">
+        <img class="keranjang" src="../gambar/keranjang-removebg-preview.png" alt="">
+        <span id="cartBadge" class="cart-badge">0</span>
+    </div>
+            
+        <div class="hp1 reveal" id="productCard">
+
+            <img src="../gambar/ip17.png" alt="">
+        
+        <div class="sewa">
+            
+         <div class="durasi">
+
+        <h2>Iphone 17</h2>
+        <p>400.000/hari</p>
+
+        <div style="display: flex; justify-content: space-around; margin-bottom: 10px;">
+            <div>
+                <span>Bulan</span><br>
+                <input type="button" value="+" onclick="changeVal('mInput', 1)">
+                <input type="button" value="-" onclick="changeVal('mInput', -1)">
+                <input type="text" value="0" id="mInput" disabled>
+            </div>
+            <div>
+                <span>Minggu</span><br>
+                <input type="button" value="+" onclick="changeVal('wInput', 1)">
+                <input type="button" value="-" onclick="changeVal('wInput', -1)">
+                <input type="text" value="0" id="wInput" disabled>
+            </div>
+            <div>
+                <span>Hari</span><br>
+                <input type="button" value="+" onclick="changeVal('dInput', 1)">
+                <input type="button" value="-" onclick="changeVal('dInput', -1)">
+                <input type="text" value="0" id="dInput" disabled>
+            </div>
+        </div>
+        <p id="totalPrice" style="margin-top: 10px;">Total: Rp 0</p>
+
+
+            <div class="ok">
+
+                <input type="submit" value="Sewa" id="sewaBtn">
+           
+            
+            </div>
+         </div>
+         </div>
+        </div>
+    
+    <div id="cartOverlay" class="cart-overlay">
+        <div class="cart-modal">
+            <h2>Keranjang Sewa</h2>
+            <div id="cartItems"></div>
+            <hr>
+            <h3 id="grandTotal">Total: Rp 0</h3>
+            <button onclick="toggleCart()" class="btn-pls" style="width: 100%; background: #333; color: white;">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        const totalPriceDisplay = document.getElementById('totalPrice');
+        const sewaBtn = document.getElementById('sewaBtn');
+
+        const productName = "Iphone 17";
+        const pricePerDay = 400000;
+        const productImg = "../gambar/ip17.png";
+
+        function changeVal(id, delta) {
+            const el = document.getElementById(id);
+            let val = parseInt(el.value) + delta;
+            if (val >= 0) el.value = val;
+            updateTotal();
+        }
+
+        function updateTotal() {
+            const m = parseInt(document.getElementById('mInput').value);
+            const w = parseInt(document.getElementById('wInput').value);
+            const d = parseInt(document.getElementById('dInput').value);
+            const totalDays = (m * 30) + (w * 7) + d;
+            let total = totalDays * pricePerDay;
+            totalPriceDisplay.innerText = "Total: Rp " + total.toLocaleString('id-ID');
+        }
+
+        function getCart() {
+            const user = localStorage.getItem('qoji_user');
+            if (!user) return {};
+            return JSON.parse(localStorage.getItem('qoji_cart_' + user)) || {};
+        }
+
+        function saveCart(cart) {
+            const user = localStorage.getItem('qoji_user');
+            if (!user) return;
+            localStorage.setItem('qoji_cart_' + user, JSON.stringify(cart));
+            updateBadge();
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('qoji_user');
+            window.location.href = 'index2.html';
+        }
+
+        function updateNavbar() {
+            const user = localStorage.getItem('qoji_user');
+            const authLink = document.getElementById('authLink');
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (user) {
+                authLink.innerText = user;
+                logoutBtn.style.display = 'inline';
+            } else {
+                authLink.innerText = "Login|Register";
+                authLink.href = "index2.html";
+                logoutBtn.style.display = 'none';
+            }
+        }
+
+        function updateBadge() {
+            const cart = getCart();
+            const badge = document.getElementById('cartBadge');
+            const count = Object.keys(cart).length;
+            badge.innerText = count;
+            badge.style.display = count > 0 ? 'flex' : 'none';
+            badge.classList.add('pop');
+            setTimeout(() => badge.classList.remove('pop'), 300);
+        }
+
+        function toggleCart() {
+            const overlay = document.getElementById('cartOverlay');
+            const isOpening = overlay.style.display !== 'flex';
+            overlay.style.display = isOpening ? 'flex' : 'none';
+            if (isOpening) renderCart();
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            const container = document.getElementById('cartItems');
+            let html = '';
+            let totalSemua = 0;
+
+            for (const key in cart) {
+                const item = cart[key];
+                const totalItem = item.duration * item.price;
+                totalSemua += totalItem;
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${key}</strong><br>
+                            ${item.m} Bulan, ${item.w} Minggu, ${item.d} Hari
+                        </div>
+                        <div>
+                            Rp ${totalItem.toLocaleString('id-ID')}
+                            <button class="btn-delete" onclick="removeItem('${key}')">X</button>
+                        </div>
+                    </div>`;
+            }
+            container.innerHTML = html || '<p>Keranjang kosong</p>';
+            if (html) container.innerHTML += '<button onclick="handleCheckout()" class="btn-checkout">Checkout</button>';
+            document.getElementById('grandTotal').innerText = "Total: Rp " + totalSemua.toLocaleString('id-ID');
+        }
+
+        function removeItem(name) {
+            const cart = getCart();
+            delete cart[name];
+            saveCart(cart);
+            renderCart();
+        }
+
+        function handleCheckout() {
+            const cart = getCart();
+            if (Object.keys(cart).length === 0) return;
+            let detail = "Terima kasih telah menyewa di QOJI.PHONE!\n\nRingkasan Pesanan:\n";
+            let total = 0;
+            for (const key in cart) {
+                const item = cart[key];
+                const subtotal = item.duration * item.price;
+                detail += `- ${key}: ${item.m} bln, ${item.w} mgg, ${item.d} hari (Rp ${subtotal.toLocaleString('id-ID')})\n`;
+                total += subtotal;
+            }
+            detail += `\nTotal Akhir: Rp ${total.toLocaleString('id-ID')}`;
+            alert(detail);
+            localStorage.removeItem('qoji_cart_' + localStorage.getItem('qoji_user'));
+            updateBadge();
+            toggleCart();
+        }
+
+        sewaBtn.addEventListener('click', () => {
+            const m = parseInt(document.getElementById('mInput').value);
+            const w = parseInt(document.getElementById('wInput').value);
+            const d = parseInt(document.getElementById('dInput').value);
+            if (!localStorage.getItem('qoji_user')) {
+                alert("Silakan login terlebih dahulu untuk menyewa.");
+                return;
+            }
+            if (m > 0 || w > 0 || d > 0) {
+                const cart = getCart();
+                const totalDays = (m * 30) + (w * 7) + d;
+                cart[productName] = { price: pricePerDay, m: m, w: w, d: d, duration: totalDays, img: productImg };
+                saveCart(cart);
+                alert("Berhasil ditambahkan ke keranjang!");
+            } else {
+                alert("Mohon tentukan durasi sewa terlebih dahulu.");
+            }
+        });
+
+        window.addEventListener('load', () => {
+            document.getElementById('productCard').classList.add('active');
+            updateNavbar();
+            updateBadge();
+        });
+    </script>
+</body>
+</html>

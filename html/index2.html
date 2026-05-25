@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style-transaksi.css">
+    
+    <style>
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <section id="home">
+    <nav class="navbar">
+
+        <div class="container">
+
+            <a href="#home" class="judul">QOJI.PHONE</a>
+
+          
+            
+            <div class="menu">
+
+                <ul>
+                    <li>
+                        <a href="#home">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="#product">Product</a>
+                    </li>
+
+                    <li>
+                        <a href="#about">About</a>
+                    </li>
+
+                    <li>
+                        <a href="#profile">Profile</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0)" id="authLink" onclick="toggleAuthModal()">Login|Register</a>
+                        <a href="javascript:void(0)" id="logoutBtn" class="logout-btn" onclick="handleLogout()">[Logout]</a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+
+    </nav>
+
+    <div class="cart-container" onclick="toggleCart()">
+        <img class="keranjang" src="../gambar/keranjang-removebg-preview.png" alt="">
+        <span id="cartBadge" class="cart-badge">0</span>
+    </div>
+
+  
+
+    <div class="home">
+        <div class="konten-teks">
+            <h1 class="judul1">QOJI.PHONE</h1>
+            <p>Sewa HP Termurah di Dunia</p>
+        </div>
+        <div class="s26">
+            <img src="../gambar/s26-ultra.png" alt="S26 Ultra">
+        </div>
+    </div>
+
+  </section>
+
+ 
+  <section id="product" class="reveal">
+
+  <div class="produk reveal"><h1>Products</h1></div>
+    
+    <div class="product-1">   
+
+        <div class="hp1">
+            
+            <img src="..//gambar/zfold-7.png" alt="">
+        
+          <h2><a href="../html/transaksi1.html  ">Samsung Z Fold 7</a></h2>
+
+         <p>200.000/hari</p>
+
+        </div>
+       
+    </div>
+
+    <div class="product-2">  
+        
+         <div class="hp2">
+            
+            <img src="../gambar/ip17.png" alt="">
+        
+          <h2><a href="transaksi2.html">Iphone 17</a></h2>
+
+         <p>400.000/hari</p>
+
+        </div>
+       
+    </div>
+
+    <div class="product-3">   
+
+         <div class="hp3">
+            
+            <img src="../gambar/ip16.png" alt="">
+        
+          <h2><a href="transaksi3.html">Iphone 16</a></h2>
+
+         <p>300.000/hari</p>
+
+        </div>
+
+    </div>
+
+ </section>
+
+ <section id="about" class="reveal">
+
+    <h1>About us</h1>
+
+    <div class="container">
+
+    <div class="img">
+        <img src="../gambar/about.png" alt="">
+    </div>
+
+    <div class="teks">
+        <p>QOJI.PHONE hadir sebagai solusi cerdas buat kamu yang pengen ngerasain pengalaman pakai HP flagship tanpa bikin kantong bolong. Kami menyediakan berbagai pilihan smartphone terbaru mulai dari iPhone varian tertinggi hingga Android premium yang siap kamu sewa kapan saja secara harian, mingguan, atau bulanan.</p>
+        </div>
+
+        </div>
+
+    
+ </section>
+
+ <section id="profile" class="reveal">
+
+    <h1>Profile</h1>
+
+    <div class="container">
+
+        <div class="alamat">
+            <p>Alamat : Bogor</p>
+            <p>Telepon : <a href="">+62-896-7161-5490</a></p>
+            <p>Email : <a href="">qoji_phonee@gmail.com</a></p>
+        </div>
+
+        <div class="jam">
+            <p>Jam Operasional :</p>
+            <p>Senin - Jumat : 08.00 - 20.00</p>
+            <p>Sabtu : 09.00 - 18.00</p>
+            <p>Minggu : 10.00 - 16.00</p>
+        </div>
+
+    </div>
+    </section>
+
+    <footer>©2026 QOJI.PHONE</footer>
+
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-modal" id="loginForm">
+            <h2>Login</h2>
+            <input type="text" id="loginUser" placeholder="Username">
+            <input type="password" id="loginPass" placeholder="Password">
+            <button onclick="handleAuth('login')">Login</button>
+            <p style="font-size: 14px; margin-top: 15px;">
+                <a href="javascript:void(0)">Lupa sandi?</a>
+            </p>
+            <p style="font-size: 14px;">Belum punya akun? 
+                <a href="javascript:void(0)" onclick="switchAuth('reg')">Daftar di sini</a>
+            </p>
+            <button onclick="toggleAuthModal()" style="background:#ccc; color:#333;">Tutup</button>
+        </div>
+
+        <div class="auth-modal" id="registerForm" style="display:none;">
+            <h2>Register</h2>
+            <input type="text" id="regName" placeholder="Nama Lengkap">
+            <input type="password" id="regPass" placeholder="Password">
+            <button onclick="handleAuth('reg')">Register</button>
+            <p style="font-size: 14px; margin-top: 15px;">Sudah punya akun? 
+                <a href="javascript:void(0)" onclick="switchAuth('login')">Login di sini</a>
+            </p>
+            <button onclick="toggleAuthModal()" style="background:#ccc; color:#333;">Tutup</button>
+        </div>
+    </div>
+
+    <div id="cartOverlay" class="cart-overlay">
+        <div class="cart-modal">
+            <h2>Keranjang Sewa</h2>
+            <div id="cartItems"></div>
+            <hr>
+            <h3 id="grandTotal">Total: Rp 0</h3>
+            <button onclick="toggleCart()" class="btn-pls" style="width: 100%; background: #333; color: white;">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.05 
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('active');
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        function getCart() {
+            const user = localStorage.getItem('qoji_user');
+            if (!user) return {};
+            return JSON.parse(localStorage.getItem('qoji_cart_' + user)) || {};
+        }
+
+        function saveCart(cart) {
+            const user = localStorage.getItem('qoji_user');
+            if (!user) return;
+            localStorage.setItem('qoji_cart_' + user, JSON.stringify(cart));
+            updateBadge();
+        }
+
+        function updateBadge() {
+            const cart = getCart();
+            const badge = document.getElementById('cartBadge');
+            const count = Object.keys(cart).length;
+            badge.innerText = count;
+            badge.style.display = count > 0 ? 'flex' : 'none';
+            badge.classList.add('pop');
+            setTimeout(() => badge.classList.remove('pop'), 300);
+        }
+
+        function toggleCart() {
+            const overlay = document.getElementById('cartOverlay');
+            const isOpening = overlay.style.display !== 'flex';
+            overlay.style.display = isOpening ? 'flex' : 'none';
+            if (isOpening) renderCart();
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            const container = document.getElementById('cartItems');
+            let html = '';
+            let totalSemua = 0;
+            for (const key in cart) {
+                const item = cart[key];
+                const totalItem = item.duration * item.price;
+                totalSemua += totalItem;
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${key}</strong><br>
+                            ${item.m} Bulan, ${item.w} Minggu, ${item.d} Hari
+                        </div>
+                        <div>
+                            Rp ${totalItem.toLocaleString('id-ID')}
+                            <button class="btn-delete" onclick="removeItem('${key}')">X</button>
+                        </div>
+                    </div>`;
+            }
+            container.innerHTML = html || '<p>Keranjang kosong</p>';
+            if (html) container.innerHTML += '<button onclick="handleCheckout()" class="btn-checkout">Checkout</button>';
+            document.getElementById('grandTotal').innerText = "Total: Rp " + totalSemua.toLocaleString('id-ID');
+        }
+
+        function removeItem(name) {
+            const cart = getCart();
+            delete cart[name];
+            saveCart(cart);
+            renderCart();
+        }
+
+        function handleCheckout() {
+            const cart = getCart();
+            if (Object.keys(cart).length === 0) return;
+            let detail = "Terima kasih telah menyewa di QOJI.PHONE!\n\nRingkasan Pesanan:\n";
+            let total = 0;
+            for (const key in cart) {
+                const item = cart[key];
+                const subtotal = item.duration * item.price;
+                detail += `- ${key}: ${item.m} bln, ${item.w} mgg, ${item.d} hari (Rp ${subtotal.toLocaleString('id-ID')})\n`;
+                total += subtotal;
+            }
+            detail += `\nTotal Akhir: Rp ${total.toLocaleString('id-ID')}`;
+            alert(detail);
+            localStorage.removeItem('qoji_cart_' + localStorage.getItem('qoji_user'));
+            updateBadge();
+            toggleCart();
+        }
+
+        function toggleAuthModal() {
+            const overlay = document.getElementById('authOverlay');
+            overlay.style.display = overlay.style.display === 'flex' ? 'none' : 'flex';
+            switchAuth('login');
+        }
+
+        function switchAuth(type) {
+            document.getElementById('loginForm').style.display = type === 'login' ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = type === 'reg' ? 'block' : 'none';
+        }
+
+        function handleAuth(type) {
+            const users = JSON.parse(localStorage.getItem('qoji_users') || '{}');
+            if (type === 'login') {
+                const name = document.getElementById('loginUser').value;
+                const pass = document.getElementById('loginPass').value;
+                if (users[name] && users[name] === pass) {
+                    localStorage.setItem('qoji_user', name);
+                    updateNavbar(name);
+                    updateBadge();
+                    toggleAuthModal();
+                } else {
+                    alert("Username atau Password salah!");
+                }
+            } else {
+                const name = document.getElementById('regName').value;
+                const pass = document.getElementById('regPass').value;
+                if (name && pass) {
+                    users[name] = pass;
+                    localStorage.setItem('qoji_users', JSON.stringify(users));
+                    localStorage.setItem('qoji_user', name);
+                    updateNavbar(name);
+                    updateBadge();
+                    toggleAuthModal();
+                } else {
+                    alert("Mohon isi data registrasi!");
+                }
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('qoji_user');
+            location.reload();
+        }
+
+        function updateNavbar(name) {
+            const authLink = document.getElementById('authLink');
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (name) {
+                authLink.innerText = name;
+                authLink.onclick = null;
+                logoutBtn.style.display = 'inline';
+            } else {
+                authLink.innerText = "Login|Register";
+                authLink.onclick = toggleAuthModal;
+                logoutBtn.style.display = 'none';
+            }
+        }
+
+        window.addEventListener('load', () => {
+            const savedUser = localStorage.getItem('qoji_user');
+            updateNavbar(savedUser);
+            updateBadge();
+        });
+    </script>
+</body>
+</html>
